@@ -1,0 +1,37 @@
+name: Build ORBIT APK
+"on":
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Optional consistent debug signature
+        env:
+          STORE: ${{ secrets.ORBIT_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -n "$STORE" ]]; then
+            mkdir -p "$HOME/.android"
+            printf %s "$STORE" | base64 --decode > "$HOME/.android/debug.keystore"
+          fi
+      - name: Verify game script
+        run: node tests/game.cjs
+      - run: gradle --no-daemon :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORBIT-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
