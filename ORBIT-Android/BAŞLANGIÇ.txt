@@ -1,0 +1,11 @@
+ORBIT • Android APK alma
+
+1. ZIP dosyasını çıkart. GitHub'da yeni bir depo oluştur.
+2. Çıkardığın dosyaları ve klasörleri doğrudan deponun ana dizinine yükle. ZIP dosyasını olduğu gibi yükleme.
+3. .github/workflows/build-apk.yml dosyasının yüklendiğini kontrol et. Gizli klasör görünmüyorsa GitHub'da Add file → Create new file ile aynı yolu yaz ve ZIP'teki dosyanın içeriğini yapıştır. Commit changes ile kaydet.
+4. Actions → Build ORBIT APK bölümünde yeşil işaretli çalışmayı aç. Artifacts altında ORBIT-debug dosyasını indir.
+5. İnen ZIP'i aç. İçindeki app-debug.apk dosyasını Android telefonuna aktar ve aç. Android Studio gerekmez.
+
+Güncellemeden veya uygulamayı silmeden önce her oda için Menu → Save Data → Copy Backup Code ile kodunu telefonun notlarına kaydet. Yeni sürüm farklı bir imza ile derlenirse eski uygulamayı kaldırman gerekebilir. Kaldırmak kayıtları siler. Kodu geri yüklemek için Save Data bölümüne yapıştır ve Restore from Code düğmesine bas.
+
+İki telefonda da aynı oda kodunu kullan. Wi-Fi ile oynarken önce bir telefonda Host seç. Diğer telefonda Join seçerek ilk telefonun Menu bölümündeki IP adresini yaz. Bluetooth için telefonları önce Android ayarlarından eşleştir. Aynı ağda internet olmadan oynayabilirsin. Tek başına oynamak için Local seç.
